@@ -1,0 +1,313 @@
+{
+  "format": "hyphalNet/v1",
+  "model": {
+    "sensor_data": "synthetic",
+    "transport": "digital",
+    "hop_duration_s": 1,
+    "contact_window": "[start, end)",
+    "message_validity": "[created_s, expires_s)",
+    "event_order": [
+      "expire",
+      "close",
+      "open",
+      "arrive",
+      "create"
+    ],
+    "tie_break": "insertion order"
+  },
+  "scenario": {
+    "links": {
+      "sender->relay": [
+        [
+          0,
+          3
+        ]
+      ],
+      "relay->destination": [
+        [
+          8,
+          11
+        ]
+      ]
+    },
+    "messages": [
+      {
+        "id": "A",
+        "origin": "sender",
+        "destination": "destination",
+        "created_s": 0,
+        "expires_s": 12,
+        "payload": {
+          "synthetic": true,
+          "temperature_c": 27.5
+        }
+      },
+      {
+        "id": "B",
+        "origin": "sender",
+        "destination": "destination",
+        "created_s": 1,
+        "expires_s": 8,
+        "payload": {
+          "synthetic": true,
+          "temperature_c": 27.8
+        }
+      }
+    ],
+    "duplicate_arrivals": [
+      {
+        "id": "A",
+        "station": "relay"
+      }
+    ]
+  },
+  "runs": {
+    "immediate": {
+      "metrics": {
+        "unique_deliveries": 0,
+        "delay_s_by_id": {},
+        "mean_delay_s": null,
+        "expirations": 0,
+        "drops": 2,
+        "duplicates_suppressed": 1,
+        "peak_queue_size": 0
+      },
+      "inbox": [],
+      "events": [
+        {
+          "time_s": 0,
+          "event": "contact_opened",
+          "link": "sender->relay",
+          "queue_size": 0
+        },
+        {
+          "time_s": 0,
+          "event": "created",
+          "station": "sender",
+          "id": "A",
+          "queue_size": 0
+        },
+        {
+          "time_s": 0,
+          "event": "sent",
+          "link": "sender->relay",
+          "id": "A",
+          "queue_size": 0
+        },
+        {
+          "time_s": 1,
+          "event": "arrived",
+          "station": "relay",
+          "id": "A",
+          "queue_size": 0
+        },
+        {
+          "time_s": 1,
+          "event": "dropped",
+          "station": "relay",
+          "id": "A",
+          "reason": "no_contact",
+          "queue_size": 0
+        },
+        {
+          "time_s": 1,
+          "event": "duplicate_suppressed",
+          "station": "relay",
+          "id": "A",
+          "queue_size": 0
+        },
+        {
+          "time_s": 1,
+          "event": "created",
+          "station": "sender",
+          "id": "B",
+          "queue_size": 0
+        },
+        {
+          "time_s": 1,
+          "event": "sent",
+          "link": "sender->relay",
+          "id": "B",
+          "queue_size": 0
+        },
+        {
+          "time_s": 2,
+          "event": "arrived",
+          "station": "relay",
+          "id": "B",
+          "queue_size": 0
+        },
+        {
+          "time_s": 2,
+          "event": "dropped",
+          "station": "relay",
+          "id": "B",
+          "reason": "no_contact",
+          "queue_size": 0
+        },
+        {
+          "time_s": 3,
+          "event": "contact_closed",
+          "link": "sender->relay",
+          "queue_size": 0
+        },
+        {
+          "time_s": 8,
+          "event": "contact_opened",
+          "link": "relay->destination",
+          "queue_size": 0
+        },
+        {
+          "time_s": 11,
+          "event": "contact_closed",
+          "link": "relay->destination",
+          "queue_size": 0
+        }
+      ]
+    },
+    "store_and_forward": {
+      "metrics": {
+        "unique_deliveries": 1,
+        "delay_s_by_id": {
+          "A": 9
+        },
+        "mean_delay_s": 9,
+        "expirations": 1,
+        "drops": 0,
+        "duplicates_suppressed": 1,
+        "peak_queue_size": 2
+      },
+      "inbox": [
+        {
+          "id": "A",
+          "origin": "sender",
+          "destination": "destination",
+          "created_s": 0,
+          "expires_s": 12,
+          "payload": {
+            "synthetic": true,
+            "temperature_c": 27.5
+          }
+        }
+      ],
+      "events": [
+        {
+          "time_s": 0,
+          "event": "contact_opened",
+          "link": "sender->relay",
+          "queue_size": 0
+        },
+        {
+          "time_s": 0,
+          "event": "created",
+          "station": "sender",
+          "id": "A",
+          "queue_size": 0
+        },
+        {
+          "time_s": 0,
+          "event": "sent",
+          "link": "sender->relay",
+          "id": "A",
+          "queue_size": 0
+        },
+        {
+          "time_s": 1,
+          "event": "arrived",
+          "station": "relay",
+          "id": "A",
+          "queue_size": 0
+        },
+        {
+          "time_s": 1,
+          "event": "queued",
+          "station": "relay",
+          "id": "A",
+          "queue_size": 1
+        },
+        {
+          "time_s": 1,
+          "event": "duplicate_suppressed",
+          "station": "relay",
+          "id": "A",
+          "queue_size": 1
+        },
+        {
+          "time_s": 1,
+          "event": "created",
+          "station": "sender",
+          "id": "B",
+          "queue_size": 1
+        },
+        {
+          "time_s": 1,
+          "event": "sent",
+          "link": "sender->relay",
+          "id": "B",
+          "queue_size": 1
+        },
+        {
+          "time_s": 2,
+          "event": "arrived",
+          "station": "relay",
+          "id": "B",
+          "queue_size": 1
+        },
+        {
+          "time_s": 2,
+          "event": "queued",
+          "station": "relay",
+          "id": "B",
+          "queue_size": 2
+        },
+        {
+          "time_s": 3,
+          "event": "contact_closed",
+          "link": "sender->relay",
+          "queue_size": 2
+        },
+        {
+          "time_s": 8,
+          "event": "expired",
+          "station": "relay",
+          "id": "B",
+          "queue_size": 1
+        },
+        {
+          "time_s": 8,
+          "event": "contact_opened",
+          "link": "relay->destination",
+          "queue_size": 1
+        },
+        {
+          "time_s": 8,
+          "event": "sent",
+          "link": "relay->destination",
+          "id": "A",
+          "queue_size": 0
+        },
+        {
+          "time_s": 9,
+          "event": "arrived",
+          "station": "destination",
+          "id": "A",
+          "queue_size": 0
+        },
+        {
+          "time_s": 9,
+          "event": "delivered",
+          "station": "destination",
+          "id": "A",
+          "delay_s": 9,
+          "queue_size": 0
+        },
+        {
+          "time_s": 11,
+          "event": "contact_closed",
+          "link": "relay->destination",
+          "queue_size": 0
+        }
+      ]
+    }
+  }
+}

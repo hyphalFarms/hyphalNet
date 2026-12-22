@@ -1,0 +1,27 @@
+{
+  "links": {
+    "sender->relay": [[0, 3]],
+    "relay->destination": [[8, 11]]
+  },
+  "messages": [
+    {
+      "id": "A",
+      "origin": "sender",
+      "destination": "destination",
+      "created_s": 0,
+      "expires_s": 12,
+      "payload": {"synthetic": true, "temperature_c": 27.5}
+    },
+    {
+      "id": "B",
+      "origin": "sender",
+      "destination": "destination",
+      "created_s": 1,
+      "expires_s": 8,
+      "payload": {"synthetic": true, "temperature_c": 27.8}
+    }
+  ],
+  "duplicate_arrivals": [
+    {"id": "A", "station": "relay"}
+  ]
+}
